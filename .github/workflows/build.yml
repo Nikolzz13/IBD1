@@ -1,17 +1,18 @@
-name: Build and verify C# projects
+name: Build and verify practical assignments
 
 on:
   push:
-    branches: [ main, work ]
+    branches: [main, 'practical-1-*', 'practical-2-*']
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        project: [Task1.1, Task1.2, Task1.3]
+        project: [Task1.1, Task1.2, Task1.3, Task2.1, Task2.2, Task2.3]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,5 +20,54 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Build
+      - name: Build project
         run: dotnet build ${{ matrix.project }}/${{ matrix.project }}.csproj --configuration Release
+
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build both solutions
+        run: |
+          dotnet build "Task 1.sln" --configuration Release
+          dotnet build "Task 2.sln" --configuration Release
+      - name: Smoke test task 1.1
+        shell: bash
+        run: |
+          output=$(printf '2\n' | dotnet run --project Task1.1/Task1.1.csproj -c Release)
+          grep -F "7.930854769" <<< "$output"
+      - name: Smoke test task 1.2
+        shell: bash
+        run: |
+          output=$(printf '0.5235987755982988\n' | dotnet run --project Task1.2/Task1.2.csproj -c Release)
+          grep -F "30" <<< "$output"
+          grep -F "0' 0" <<< "$output"
+      - name: Smoke test task 1.3
+        shell: bash
+        run: |
+          output=$(printf '12\n3\n1\n' | dotnet run --project Task1.3/Task1.3.csproj -c Release)
+          grep -F "I2 = I - I1 = 2" <<< "$output"
+          grep -F "R2 = U / I2 = 6" <<< "$output"
+      - name: Smoke test task 2.1
+        shell: bash
+        run: |
+          output=$(printf '2\n7\n9\n' | dotnet run --project Task2.1/Task2.1.csproj -c Release)
+          grep -F "a = 9, b = 7" <<< "$output"
+      - name: Smoke test task 2.2
+        shell: bash
+        run: |
+          output=$(printf '3\n4\n6\n8\n' | dotnet run --project Task2.2/Task2.2.csproj -c Release)
+          grep -F "A(3; 4)" <<< "$output"
+          grep -F "B(6; 8)" <<< "$output"
+      - name: Smoke test task 2.3
+        shell: bash
+        run: |
+          output=$(printf '2\n3\n' | dotnet run --project Task2.3/Task2.3.csproj -c Release)
+          grep -F "x = 7" <<< "$output"
+          grep -F "sqrt(x + a) = 3" <<< "$output"
