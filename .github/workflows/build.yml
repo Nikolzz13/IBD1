@@ -52,8 +52,8 @@ jobs:
         shell: bash
         run: |
           output=$(printf '12\n3\n1\n' | dotnet run --project Task1.3/Task1.3.csproj -c Release)
-          grep -F "I2 = I - I1 = 2" <<< "$output"
-          grep -F "R2 = U / I2 = 6" <<< "$output"
+          grep -F "I2 = I − I1 = 2 А" <<< "$output"
+          grep -F "R2 = U / I2 = 6 Ом" <<< "$output"
       - name: Smoke test task 2.1
         shell: bash
         run: |
