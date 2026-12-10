@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           output=$(printf '0.5235987755982988\n' | dotnet run --project Task1.2/Task1.2.csproj -c Release)
-          grep -F "Величина угла:" <<< "$output"
+          grep -F "Результат:" <<< "$output"
       - name: Smoke test task 1.3
         shell: bash
         run: |
