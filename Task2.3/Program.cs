@@ -7,7 +7,7 @@ namespace Task2_3
         private const double VerificationTolerance = 1e-10;
 
         /// <summary>Точка входа: вводит параметры, решает уравнение и выводит результат проверки.</summary>
-        private static void Main(string[] args)
+        private static void Main()
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             Console.WriteLine("Задание 2-3 — вариант 16");
@@ -27,6 +27,7 @@ namespace Task2_3
         }
 
         /// <summary>Считывает конечное вещественное число.</summary>
+        /// <param name="message">Текст приглашения, который выводится перед вводом значения.</param>
         private static double ReadNumber(string message)
         {
             while (true)
@@ -43,6 +44,11 @@ namespace Task2_3
         }
 
         /// <summary>Решает уравнение и проверяет найденный корень в исходном выражении.</summary>
+        /// <param name="a">Параметр a исходного уравнения.</param>
+        /// <param name="b">Параметр b исходного уравнения.</param>
+        /// <param name="x">Абсцисса точки либо аргумент вычисляемой функции.</param>
+        /// <param name="leftPart">Вычисленное значение левой части исходного уравнения.</param>
+        /// <param name="message">Текст приглашения, который выводится перед вводом значения.</param>
         private static bool TrySolve(double a, double b, out double x, out double leftPart, out string message)
         {
             x = 0.0;
@@ -77,9 +83,13 @@ namespace Task2_3
         }
 
         /// <summary>Проверяет необходимое условие существования решения.</summary>
+        /// <param name="b">Параметр b исходного уравнения.</param>
         private static bool HasNonNegativeRightPart(double b) => b >= 0.0;
 
         /// <summary>Вычисляет x = b² - a и проверяет конечность результата.</summary>
+        /// <param name="a">Параметр a исходного уравнения.</param>
+        /// <param name="b">Параметр b исходного уравнения.</param>
+        /// <param name="x">Абсцисса точки либо аргумент вычисляемой функции.</param>
         private static bool TryCalculateRoot(double a, double b, out double x)
         {
             double square = b * b;
@@ -88,6 +98,9 @@ namespace Task2_3
         }
 
         /// <summary>Проверяет ОДЗ и вычисляет левую часть исходного уравнения.</summary>
+        /// <param name="x">Абсцисса точки либо аргумент вычисляемой функции.</param>
+        /// <param name="a">Параметр a исходного уравнения.</param>
+        /// <param name="leftPart">Вычисленное значение левой части исходного уравнения.</param>
         private static bool TryCalculateLeftPart(double x, double a, out double leftPart)
         {
             double radicand = x + a;
@@ -102,6 +115,8 @@ namespace Task2_3
         }
 
         /// <summary>Проверяет равенство левой и правой частей с относительным допуском.</summary>
+        /// <param name="leftPart">Вычисленное значение левой части исходного уравнения.</param>
+        /// <param name="rightPart">Значение правой части исходного уравнения.</param>
         private static bool VerifyEquation(double leftPart, double rightPart)
         {
             double scale = Math.Max(Math.Abs(leftPart), Math.Abs(rightPart));

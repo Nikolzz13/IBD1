@@ -7,7 +7,7 @@ namespace Task2_2
         private const double ComparisonTolerance = 1e-12;
 
         /// <summary>Точка входа: вводит координаты, рассчитывает расстояния и определяет более удалённую точку.</summary>
-        private static void Main(string[] args)
+        private static void Main()
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             Console.WriteLine("Задание 2-2 — вариант 16");
@@ -26,6 +26,7 @@ namespace Task2_2
         }
 
         /// <summary>Считывает конечное вещественное число.</summary>
+        /// <param name="message">Текст приглашения, который выводится перед вводом значения.</param>
         private static double ReadNumber(string message)
         {
             while (true)
@@ -42,6 +43,8 @@ namespace Task2_2
         }
 
         /// <summary>Вычисляет евклидово расстояние с масштабированием координат.</summary>
+        /// <param name="x">Абсцисса точки либо аргумент вычисляемой функции.</param>
+        /// <param name="y">Ордината точки либо вычисленное значение функции.</param>
         private static double CalculateDistance(double x, double y)
         {
             GetScaledNorm(x, y, out double scale, out double factor);
@@ -49,6 +52,10 @@ namespace Task2_2
         }
 
         /// <summary>Сравнивает расстояния с относительным допуском, не возводя большие координаты в квадрат.</summary>
+        /// <param name="x1">Абсцисса первой точки A.</param>
+        /// <param name="y1">Ордината первой точки A.</param>
+        /// <param name="x2">Абсцисса второй точки B.</param>
+        /// <param name="y2">Ордината второй точки B.</param>
         private static int CompareDistances(double x1, double y1, double x2, double y2)
         {
             GetScaledNorm(x1, y1, out double scale1, out double factor1);
@@ -70,6 +77,10 @@ namespace Task2_2
         }
 
         /// <summary>Представляет норму как произведение масштаба и ограниченного множителя.</summary>
+        /// <param name="x">Абсцисса точки либо аргумент вычисляемой функции.</param>
+        /// <param name="y">Ордината точки либо вычисленное значение функции.</param>
+        /// <param name="scale">Масштабный множитель для устойчивого вычисления нормы.</param>
+        /// <param name="factor">Ограниченный множитель нормы после масштабирования.</param>
         private static void GetScaledNorm(double x, double y, out double scale, out double factor)
         {
             scale = Math.Max(Math.Abs(x), Math.Abs(y));
@@ -86,6 +97,8 @@ namespace Task2_2
         }
 
         /// <summary>Проверяет равенство с относительным допуском для вещественных вычислений.</summary>
+        /// <param name="first">Первое значение или первая переменная, участвующая в операции.</param>
+        /// <param name="second">Второе значение или вторая переменная, участвующая в операции.</param>
         private static bool AreApproximatelyEqual(double first, double second)
         {
             double difference = Math.Abs(first - second);
@@ -94,6 +107,12 @@ namespace Task2_2
         }
 
         /// <summary>Выводит расстояния для обеих точек.</summary>
+        /// <param name="x1">Абсцисса первой точки A.</param>
+        /// <param name="y1">Ордината первой точки A.</param>
+        /// <param name="distance1">Значение параметра distance1, используемое методом PrintDistances.</param>
+        /// <param name="x2">Абсцисса второй точки B.</param>
+        /// <param name="y2">Ордината второй точки B.</param>
+        /// <param name="distance2">Значение параметра distance2, используемое методом PrintDistances.</param>
         private static void PrintDistances(double x1, double y1, double distance1,
             double x2, double y2, double distance2)
         {
@@ -102,6 +121,7 @@ namespace Task2_2
         }
 
         /// <summary>Выводит результат сравнения.</summary>
+        /// <param name="comparison">Результат сравнения расстояний: 1, -1 или 0.</param>
         private static void PrintComparison(int comparison)
         {
             switch (comparison)

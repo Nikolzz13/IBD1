@@ -5,8 +5,13 @@ namespace Task2_1
     /// <summary>Допустимые способы обмена значениями.</summary>
     internal enum SwapMethod
     {
+        /// <summary>Способ обмена ещё не выбран; значение по умолчанию.</summary>
         None = 0,
+
+        /// <summary>Обмен значений с использованием временной переменной.</summary>
         WithTemporaryVariable = 1,
+
+        /// <summary>Обмен значений без временной переменной с помощью XOR.</summary>
         WithoutTemporaryVariable = 2
     }
 
@@ -16,7 +21,7 @@ namespace Task2_1
         private const int XorMethodChoice = (int)SwapMethod.WithoutTemporaryVariable;
 
         /// <summary>Точка входа: выбирает способ, вводит числа и выполняет обмен.</summary>
-        private static void Main(string[] args)
+        private static void Main()
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             Console.WriteLine("Задание 2-1 — вариант 16");
@@ -55,6 +60,7 @@ namespace Task2_1
         }
 
         /// <summary>Считывает целое число типа Int64.</summary>
+        /// <param name="message">Текст приглашения, который выводится перед вводом значения.</param>
         private static long ReadInteger(string message)
         {
             while (true)
@@ -69,6 +75,9 @@ namespace Task2_1
         }
 
         /// <summary>Меняет местами значения выбранным способом.</summary>
+        /// <param name="first">Первое значение или первая переменная, участвующая в операции.</param>
+        /// <param name="second">Второе значение или вторая переменная, участвующая в операции.</param>
+        /// <param name="method">Выбранный способ обмена значениями.</param>
         private static void SwapValues(ref long first, ref long second, SwapMethod method)
         {
             switch (method)
@@ -85,6 +94,8 @@ namespace Task2_1
         }
 
         /// <summary>Обменивает значения с использованием временной переменной.</summary>
+        /// <param name="first">Первое значение или первая переменная, участвующая в операции.</param>
+        /// <param name="second">Второе значение или вторая переменная, участвующая в операции.</param>
         private static void SwapWithTemporaryVariable(ref long first, ref long second)
         {
             long temporary = first;
@@ -93,6 +104,8 @@ namespace Task2_1
         }
 
         /// <summary>Обменивает значения с помощью побитового XOR.</summary>
+        /// <param name="first">Первое значение или первая переменная, участвующая в операции.</param>
+        /// <param name="second">Второе значение или вторая переменная, участвующая в операции.</param>
         private static void SwapWithXor(ref long first, ref long second)
         {
             if (first == second)
@@ -104,6 +117,9 @@ namespace Task2_1
         }
 
         /// <summary>Выводит текущие значения переменных.</summary>
+        /// <param name="caption">Подпись, описывающая выводимые значения.</param>
+        /// <param name="first">Первое значение или первая переменная, участвующая в операции.</param>
+        /// <param name="second">Второе значение или вторая переменная, участвующая в операции.</param>
         private static void PrintValues(string caption, long first, long second) =>
             Console.WriteLine($"{caption}: a = {first}, b = {second}");
     }
