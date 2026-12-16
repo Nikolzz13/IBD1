@@ -134,3 +134,8 @@ sqrt(x + a) = b
 ## Блок-схемы и отчёт
 
 Блок-схемы находятся в `flowchart.md` внутри папок `Task2.1`, `Task2.2`, `Task2.3`. Общий отчёт: [REPORT.md](REPORT.md).
+
+
+## Отчёт по практической работе № 2
+
+Отдельный отчёт с блок-схемами в формате PDF: [REPORT_PRACTICAL_2.pdf](REPORT_PRACTICAL_2.pdf). Исходный Markdown: [REPORT_PRACTICAL_2.md](REPORT_PRACTICAL_2.md). SVG-версии блок-схем находятся в папках `Task2.1`, `Task2.2`, `Task2.3`.
