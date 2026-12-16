@@ -138,4 +138,4 @@ sqrt(x + a) = b
 
 ## Отчёт по практической работе № 2
 
-Отдельный отчёт с блок-схемами в формате PDF: [REPORT_PRACTICAL_2.pdf](REPORT_PRACTICAL_2.pdf). Исходный Markdown: [REPORT_PRACTICAL_2.md](REPORT_PRACTICAL_2.md). SVG-версии блок-схем находятся в папках `Task2.1`, `Task2.2`, `Task2.3`.
+Отдельный отчёт с блок-схемами в формате PDF: [REPORT_PRACTICAL_2.pdf](REPORT_PRACTICAL_2.pdf). Исходный Markdown: [REPORT_PRACTICAL_2.md](REPORT_PRACTICAL_2.md). Исходные SVG и PNG-превью блок-схем находятся в папках `Task2.1`, `Task2.2`, `Task2.3`.
