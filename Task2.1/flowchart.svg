@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#334155"/></marker></defs>
+<rect width="900" height="980" fill="white"/><g font-family="Arial" font-size="18" text-anchor="middle" fill="#0f172a" stroke="#334155" stroke-width="2">
+<rect x="340" y="20" width="220" height="55" rx="27" fill="#dbeafe"/><text x="450" y="55" stroke="none">Начало</text>
+<rect x="230" y="110" width="440" height="65" rx="8" fill="#f1f5f9"/><text x="450" y="138" stroke="none">Показать способы обмена</text><text x="450" y="161" stroke="none">и запросить выбор</text>
+<rect x="230" y="215" width="440" height="65" rx="8" fill="#f1f5f9"/><text x="450" y="243" stroke="none">Ввести номер способа (1 или 2)</text><text x="450" y="266" stroke="none">ReadSwapMethod</text>
+<polygon points="450,320 590,380 450,440 310,380" fill="#fef3c7"/><text x="450" y="386" stroke="none">Выбор корректен?</text>
+<rect x="20" y="345" width="220" height="70" rx="8" fill="#fee2e2"/><text x="130" y="374" stroke="none">Сообщить об ошибке</text><text x="130" y="397" stroke="none">повторить ввод</text>
+<rect x="230" y="485" width="440" height="65" rx="8" fill="#f1f5f9"/><text x="450" y="513" stroke="none">Ввести целые a и b</text><text x="450" y="536" stroke="none">ReadInteger</text>
+<rect x="230" y="590" width="440" height="65" rx="8" fill="#f1f5f9"/><text x="450" y="630" stroke="none">Вывести значения до обмена</text>
+<polygon points="450,690 590,750 450,810 310,750" fill="#fef3c7"/><text x="450" y="756" stroke="none">Способ обмена?</text>
+<rect x="20" y="850" width="350" height="65" rx="8" fill="#dcfce7"/><text x="195" y="878" stroke="none">Обмен через временную</text><text x="195" y="901" stroke="none">переменную</text>
+<rect x="530" y="850" width="350" height="65" rx="8" fill="#dcfce7"/><text x="705" y="878" stroke="none">Обмен через XOR</text><text x="705" y="901" stroke="none">если a ≠ b</text>
+<rect x="300" y="935" width="300" height="38" rx="8" fill="#dbeafe"/><text x="450" y="960" stroke="none">Вывести результат и конец</text></g>
+<g stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M450 75V110"/><path d="M450 175V215"/><path d="M450 280V320"/><path d="M310 380H240"/><path d="M130 345V300H230"/><path d="M450 440V485"/><path d="M450 550V590"/><path d="M450 655V690"/><path d="M310 750H195V850"/><path d="M590 750H705V850"/><path d="M195 915V925H450V935"/><path d="M705 915V925H450"/></g>
+<g font-family="Arial" font-size="15" fill="#334155"><text x="250" y="367">Нет</text><text x="462" y="465">Да</text><text x="210" y="735">1</text><text x="690" y="735">2</text></g></svg>
