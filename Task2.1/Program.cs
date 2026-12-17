@@ -6,28 +6,26 @@ namespace Task2_1
     internal enum SwapMethod
     {
         /// <summary>Способ обмена ещё не выбран; значение по умолчанию.</summary>
-        None = 0,
+        None,
 
         /// <summary>Обмен значений с использованием временной переменной.</summary>
-        WithTemporaryVariable = 1,
+        WithTemporaryVariable,
 
         /// <summary>Обмен значений без временной переменной с помощью XOR.</summary>
-        WithoutTemporaryVariable = 2
+        WithoutTemporaryVariable
     }
 
     internal static class Program
     {
-        private const int TemporaryMethodChoice = (int)SwapMethod.WithTemporaryVariable;
-        private const int XorMethodChoice = (int)SwapMethod.WithoutTemporaryVariable;
-
         /// <summary>Точка входа: выбирает способ, вводит числа и выполняет обмен.</summary>
         private static void Main()
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             Console.WriteLine("Задание 2-1 — вариант 16");
-            PrintAvailableMethods();
 
+            PrintAvailableMethods();
             SwapMethod method = ReadSwapMethod();
+
             long first = ReadInteger("Введите первое целое число: ");
             long second = ReadInteger("Введите второе целое число: ");
 
@@ -36,25 +34,51 @@ namespace Task2_1
             PrintValues("После обмена", first, second);
         }
 
-        /// <summary>Выводит доступные способы обмена.</summary>
+        /// <summary>Возвращает все доступные способы обмена, кроме значения по умолчанию.</summary>
+        /// <returns>Массив способов обмена, объявленных в перечислении.</returns>
+        private static SwapMethod[] GetAvailableMethods() =>
+            Enum.GetValues<SwapMethod>()
+                .Where(method => method != SwapMethod.None)
+                .ToArray();
+
+        /// <summary>Возвращает описание выбранного способа обмена.</summary>
+        /// <param name="method">Способ обмена, для которого требуется описание.</param>
+        /// <returns>Текстовое описание способа обмена.</returns>
+        private static string GetMethodDescription(SwapMethod method) =>
+            method switch
+            {
+                SwapMethod.WithTemporaryVariable => "обмен с помощью третьей переменной",
+                SwapMethod.WithoutTemporaryVariable => "обмен без третьей переменной (XOR)",
+                _ => throw new ArgumentOutOfRangeException(nameof(method), "Неизвестный способ обмена.")
+            };
+
+        /// <summary>Выводит доступные способы обмена, используя значения перечисления.</summary>
         private static void PrintAvailableMethods()
         {
-            Console.WriteLine($"{TemporaryMethodChoice} — обмен с помощью третьей переменной");
-            Console.WriteLine($"{XorMethodChoice} — обмен без третьей переменной (XOR)");
+            foreach (SwapMethod method in GetAvailableMethods())
+                Console.WriteLine($"{Convert.ToInt32(method)} — {GetMethodDescription(method)}");
         }
 
         /// <summary>Считывает и проверяет выбранный способ обмена.</summary>
-        /// <returns>Выбранный способ обмена: временная переменная или операция XOR.</returns>
+        /// <returns>Выбранный способ обмена, объявленный в перечислении SwapMethod.</returns>
         private static SwapMethod ReadSwapMethod()
         {
+            SwapMethod[] availableMethods = GetAvailableMethods();
+            string choices = string.Join(
+                " или ",
+                availableMethods.Select(method => Convert.ToInt32(method)));
+
             while (true)
             {
-                Console.Write("Выберите способ (1 или 2): ");
+                Console.Write($"Выберите способ ({choices}): ");
                 string? input = Console.ReadLine();
-                if (int.TryParse(input, out int choice)
-                    && Enum.IsDefined(typeof(SwapMethod), choice)
-                    && (SwapMethod)choice != SwapMethod.None)
-                    return (SwapMethod)choice;
+
+                if (int.TryParse(input, NumberStyles.Integer, CultureInfo.CurrentCulture, out int choice))
+                {
+                    SwapMethod selectedMethod = (SwapMethod)choice;
+                    if (availableMethods.Contains(selectedMethod))
+                        return selectedMethod;
+                }
 
                 Console.WriteLine("Ошибка: выберите один из предложенных способов.");
             }
@@ -79,7 +103,7 @@ namespace Task2_1
         /// <summary>Меняет местами значения выбранным способом.</summary>
         /// <param name="first">Первая переменная; после вызова содержит исходное значение второй.</param>
         /// <param name="second">Вторая переменная; после вызова содержит исходное значение первой.</param>
-        /// <param name="method">Способ обмена: с временной переменной или с помощью XOR.</param>
+        /// <param name="method">Способ обмена, выбранный из перечисления SwapMethod.</param>
         private static void SwapValues(ref long first, ref long second, SwapMethod method)
         {
             switch (method)
